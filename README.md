@@ -1,5 +1,31 @@
 # @polarwin/castor-ui
 
+基于 Element UI 二次封装的企业级 Vue 组件库。
+
+## 🤖 AI 代码助手支持
+
+本组件库已为 AI 助手（GitHub Copilot、Claude 等）做了优化：
+
+- ✅ **TypeScript 类型定义** - `types/index.d.ts`
+- ✅ **Copilot 指令文件** - `.copilot/instructions.md`
+- ✅ **完整使用指南** - `CASTOR-UI-GUIDE.md`
+
+### 在新项目中使用
+
+```bash
+# 1. 安装组件库
+npm install @polarwin/castor-ui
+
+# 2. 复制文档到项目（让 AI 理解组件用法）
+mkdir -p .copilot docs
+cp node_modules/@polarwin/castor-ui/.copilot/instructions.md .copilot/
+cp node_modules/@polarwin/castor-ui/CASTOR-UI-GUIDE.md docs/
+
+# 3. 重启 VS Code，AI 即可理解 Castor UI
+```
+
+---
+
 ## 一. 组件库发布
 
 ### 注册 npm 私库用户

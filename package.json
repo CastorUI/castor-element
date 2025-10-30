@@ -4,6 +4,7 @@
   "private": false,
   "author": "heke",
   "main": "lib/castor-ui.umd.min.js",
+  "types": "types/index.d.ts",
   "scripts": {
     "dev": "cross-env NODE_ENV=development webpack-dev-server --config build/webpack.demo.dev.js",
     "build:packages": "vue-cli-service build --target lib --name castor-ui --dest lib packages/index.js",
