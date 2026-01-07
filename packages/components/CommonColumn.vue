@@ -246,6 +246,17 @@
     </template>
   </el-table-column>
   <el-table-column
+    v-else-if="elementProps.formatter"
+    :label="label"
+    :prop="dataField"
+    v-bind="{
+      minWidth: 1,
+      align: 'center',
+      showOverflowTooltip: true,
+      ...elementProps,
+    }"
+  />
+  <el-table-column
     v-else
     :label="label"
     :prop="dataField"

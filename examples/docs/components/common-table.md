@@ -197,6 +197,148 @@
 
 :::
 
+## 格式化列（Formatter）
+
+使用 Element UI 原生的 formatter 功能格式化列内容。
+
+:::demo 通过在 `elementProps` 中配置 `formatter` 函数来格式化列内容。formatter 函数接收四个参数：`row`（当前行数据）、`column`（列对象）、`cellValue`（单元格值）、`index`（行索引）。注意：formatter 只支持返回纯文本，不支持 HTML 渲染。如需 HTML 样式，请使用 `type="status"` 等自定义列类型。
+
+```html
+<template>
+  <ca-common-table
+    table-tag="demo-formatter"
+    :dataSource="table.dataList"
+    :columns="tableColumns"
+    :pagination="table.pagination"
+  />
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        table: {
+          dataList: [
+            {
+              id: 1001,
+              code: 'A1',
+              name: '上海燃气一期工程',
+              amount: 158888,
+              rate: 0.85,
+              count: 1234567,
+              status: 1,
+            },
+            {
+              id: 1002,
+              code: 'A2',
+              name: '上海燃气二期工程',
+              amount: 268000,
+              rate: 0.60,
+              count: 2345678,
+              status: 2,
+            },
+            {
+              id: 1003,
+              code: 'A3',
+              name: '上海燃气三期工程',
+              amount: 98500,
+              rate: 0.30,
+              count: null,
+              status: 3,
+            },
+          ],
+          pagination: {
+            pageIndex: 1,
+            pageSize: 10,
+            total: 3,
+            showPagination: true,
+          },
+        },
+      };
+    },
+    computed: {
+      tableColumns() {
+        return [
+          {
+            type: 'index',
+            label: '序号',
+            dataField: 'index',
+            elementProps: {
+              width: '80px',
+            },
+          },
+          {
+            type: 'default',
+            label: '编号',
+            dataField: 'code',
+          },
+          {
+            type: 'default',
+            label: '名称',
+            dataField: 'name',
+            elementProps: {
+              minWidth: 2,
+              align: 'left',
+            },
+          },
+          {
+            type: 'default',
+            label: '金额（元）',
+            dataField: 'amount',
+            elementProps: {
+              formatter: (row, column, cellValue, index) => {
+                if (!cellValue) return '-';
+                return '¥' + (cellValue / 100).toFixed(2);
+              },
+            },
+          },
+          {
+            type: 'default',
+            label: '完成率',
+            dataField: 'rate',
+            elementProps: {
+              formatter: (row, column, cellValue, index) => {
+                if (cellValue == null) return '-';
+                return (cellValue * 100).toFixed(1) + '%';
+              },
+            },
+          },
+          {
+            type: 'default',
+            label: '数量',
+            dataField: 'count',
+            elementProps: {
+              formatter: (row, column, cellValue, index) => {
+                if (!cellValue) return '-';
+                // 千分位格式化
+                return cellValue.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+              },
+            },
+          },
+          {
+            type: 'default',
+            label: '状态',
+            dataField: 'status',
+            elementProps: {
+              formatter: (row, column, cellValue, index) => {
+                const statusMap = {
+                  1: '进行中',
+                  2: '已完成',
+                  3: '已取消',
+                };
+                return statusMap[cellValue] || '未知';
+              },
+            },
+          },
+        ];
+      },
+    },
+  };
+</script>
+```
+
+:::
+
 ## 树形数据
 
 展示树形数据的用法。
@@ -1730,9 +1872,9 @@
 | 参数         | 说明                                                                                                        | 类型   | 可选值                                                                       | 默认值  |
 | ------------ | ----------------------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------- | ------- |
 | type         | 类型(为 expand 时，父层表格列禁用 fixed 属性)                                                               | string | default / selection / index / link / keyToValue / status / expand / commands | default |
-| label        | 标题                                                                                                        | string | —                                                                            | 10      |
-| dataField    | 绑定字段                                                                                                    | string | —                                                                            | 0       |
-| elementProps | ElementUI 属性 [详情](http://castor.polarwin.cn/#/component/sharing-config#elementprops-elementui-shu-xing) | object | -                                                                            | {}      |
+| label        | 标题                                                                                                        | string | —                                                                            | —       |
+| dataField    | 绑定字段                                                                                                    | string | —                                                                            | —       |
+| elementProps | ElementUI 属性，支持 formatter 函数 [详情](http://castor.polarwin.cn/#/component/sharing-config#elementprops-elementui-shu-xing) | object | -                                                                            | {}      |
 | extendProps  | 扩展属性，参考 `Column ExtendProps Options`                                                                 | object | -                                                                            | {}      |
 
 ## Column ExtendProps Options
