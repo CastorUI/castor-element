@@ -50,7 +50,8 @@ Vue.use(CastorUI, {
     :dataSource="tableData"
     :columns="columns"
     :pagination="pagination"
-    @page-change="handlePageChange"
+    @page-index-change="handlePageIndexChange"
+    @page-size-change="handlePageSizeChange"
   />
 </template>
 
@@ -87,6 +88,17 @@ export default {
           }
         }
       ];
+    }
+  },
+  methods: {
+    handlePageIndexChange() {
+      this.fetchList();
+    },
+    handlePageSizeChange() {
+      this.fetchList();
+    },
+    fetchList() {
+      // 拉取列表数据
     }
   }
 };
@@ -171,7 +183,9 @@ export default {
   },
   methods: {
     async submit() {
-      const valid = await this.$refs.form.validate();
+      const valid = await new Promise((resolve) => {
+        this.$refs.form.$refs.form.validate((status) => resolve(status));
+      });
       if (valid) {
         // 提交数据
       }
@@ -365,6 +379,7 @@ export default {
     :dataSource="tableData"
     :columns="columns"
     :addCommand="{ text: '添加', command: 'add' }"
+    @update:validateStatus="(status) => (validateStatus = status)"
     @add="handleAdd"
     @delete="handleDelete"
   />
@@ -374,7 +389,8 @@ export default {
 export default {
   data() {
     return {
-      tableData: []
+      tableData: [],
+      validateStatus: true
     };
   },
   computed: {
@@ -410,8 +426,9 @@ export default {
       this.$emit('add');
     },
     async submit() {
-      const valid = await this.$refs.editTable.validate();
-      if (valid) {
+      if (!this.validateStatus) return;
+
+      if (this.validateStatus) {
         // 提交数据
       }
     }
@@ -456,7 +473,8 @@ export default {
       @add="handleAdd"
       @edit="handleEdit"
       @delete="handleDelete"
-      @page-change="handlePageChange"
+      @page-index-change="handlePageIndexChange"
+      @page-size-change="handlePageSizeChange"
     />
   </div>
 </template>
@@ -535,8 +553,10 @@ export default {
       this.queryForm = {};
       this.handleQuery();
     },
-    handlePageChange(pagination) {
-      this.pagination = pagination;
+    handlePageIndexChange() {
+      this.fetchList();
+    },
+    handlePageSizeChange() {
       this.fetchList();
     },
     handleAdd() {

@@ -45,7 +45,8 @@
   :dataSource="tableData"
   :columns="columns"
   :pagination="pagination"
-  @page-change="handlePageChange"
+  @page-index-change="handlePageIndexChange"
+  @page-size-change="handlePageSizeChange"
 />
 
 <!-- columns 配置 -->
@@ -93,7 +94,7 @@ fields: [
 ]
 
 <!-- 调用 -->
-await this.$refs.form.validate()
+await new Promise((resolve) => this.$refs.form.$refs.form.validate(resolve))
 ```
 
 #### CommonQuery
@@ -141,10 +142,11 @@ commands: [
   <div class="page-container">
     <!-- 查询区域 -->
     <ca-common-query
-      :queryForm="queryForm"
-      :queryItems="queryItems"
-      @query="handleQuery"
-      @reset="handleReset"
+      :model="queryForm"
+      :fields="queryFields"
+      :commands="queryCommands"
+      @handleFilter="handleQuery"
+      @handleReset="handleReset"
     />
 
     <!-- 表格区域 -->
@@ -159,7 +161,8 @@ commands: [
       @add="handleAdd"
       @edit="handleEdit"
       @delete="handleDelete"
-      @page-change="handlePageChange"
+      @page-index-change="handlePageIndexChange"
+      @page-size-change="handlePageSizeChange"
     />
   </div>
 </template>
@@ -180,8 +183,18 @@ export default {
     };
   },
   computed: {
-    queryItems() {
+    queryFields() {
       return [ /* ... */ ];
+    },
+    queryCommands() {
+      return [
+        {
+          text: '查询',
+          command: 'handleFilter',
+          elementProps: { type: 'primary' }
+        },
+        { text: '重置', command: 'handleReset' }
+      ];
     },
     columns() {
       return [ /* ... */ ];
@@ -212,8 +225,10 @@ export default {
       this.queryForm = {};
       this.handleQuery();
     },
-    handlePageChange(pagination) {
-      this.pagination = pagination;
+    handlePageIndexChange() {
+      this.fetchList();
+    },
+    handlePageSizeChange() {
       this.fetchList();
     },
     handleAdd() {
@@ -240,10 +255,10 @@ export default {
   <div class="page-container">
     <ca-common-form
       ref="form"
-      :formData="formData"
-      :formItems="formItems"
-      :colSpan="2"
-      labelWidth="120px"
+      :model="formData"
+      :fields="fields"
+      :rowFieldsCount="2"
+      :elementProps="{ labelWidth: '120px' }"
     />
 
     <div class="form-footer">
@@ -262,7 +277,7 @@ export default {
     };
   },
   computed: {
-    formItems() {
+    fields() {
       return [ /* ... */ ];
     },
     isEdit() {
@@ -280,7 +295,9 @@ export default {
       this.formData = res.data;
     },
     async handleSubmit() {
-      const valid = await this.$refs.form.validate();
+      const valid = await new Promise((resolve) => {
+        this.$refs.form.$refs.form.validate((status) => resolve(status));
+      });
       if (!valid) return;
 
       if (this.isEdit) {
@@ -307,9 +324,9 @@ export default {
   <div class="page-container">
     <ca-common-desc
       title="详情信息"
-      :descData="detailData"
-      :descItems="descItems"
-      :colSpan="2"
+      :model="detailData"
+      :fields="fields"
+      :rowFieldsCount="2"
     />
 
     <div class="form-footer">
@@ -328,7 +345,7 @@ export default {
     };
   },
   computed: {
-    descItems() {
+    fields() {
       return [ /* ... */ ];
     }
   },
