@@ -278,6 +278,12 @@ export default {
     handleRowClick: function (row, column, event) {
       console.log('handleRowClick', row, column, event);
       event.stopPropagation();
+
+      const columnConfig = this.columns.find(c => c.dataField === column.property);
+      if (columnConfig && (columnConfig.type === 'commands' || columnConfig.type === 'link')) {
+        return;
+      }
+
       if (
         this.editTriggerMode === 'auto' &&
         this.editCommand &&

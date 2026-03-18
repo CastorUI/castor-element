@@ -77,7 +77,9 @@
         :key="option.label"
         :label="option.label"
         :disabled="option.disabled"
-      />
+      >
+        <span v-if="option.displayLabel">{{ option.displayLabel }}</span>
+      </el-checkbox>
     </el-checkbox-group>
     <div
       v-else-if="type === 'groupTitle'"
