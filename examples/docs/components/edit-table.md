@@ -437,6 +437,120 @@
 
 :::
 
+## Link 链接列
+
+展示链接列的用法，点击链接不会触发行编辑。
+
+:::demo 使用 `type: 'link'` 配置链接列，`extendProps.linkCommand` 配置点击事件名称。
+
+```html
+<template>
+  <ca-edit-table
+    editTriggerMode="auto"
+    :dataSource="table.dataList"
+    :columns="tableColumns"
+    :editCommand="rowEditCommand"
+    :saveCommand="rowSaveCommand"
+    @handleEdit="handleEdit"
+    @handleSave="handleSave"
+    @handleLinkClick="handleLinkClick"
+  />
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        table: {
+          dataList: [
+            {
+              id: 1001,
+              code: 'A1',
+              cn_name: '李连杰',
+              age: 30,
+            },
+            {
+              id: 1002,
+              code: 'A2',
+              cn_name: '成龙',
+              age: 30,
+            },
+            {
+              id: 1003,
+              code: 'A3',
+              cn_name: '甄子丹',
+              age: 30,
+            },
+          ],
+        },
+      };
+    },
+    computed: {
+      tableColumns() {
+        return [
+          {
+            type: 'default',
+            label: 'ID',
+            dataField: 'id',
+            editable: false,
+          },
+          {
+            type: 'link',
+            label: '编号',
+            dataField: 'code',
+            elementProps: {
+              type: 'primary',
+            },
+            extendProps: {
+              linkCommand: 'handleLinkClick',
+            },
+          },
+          {
+            type: 'default',
+            label: '汉语名',
+            dataField: 'cn_name',
+            editable: true,
+          },
+          {
+            type: 'inputNumber',
+            label: '年龄',
+            dataField: 'age',
+            editable: true,
+          },
+        ];
+      },
+      rowEditCommand() {
+        return {
+          command: 'handleEdit',
+        };
+      },
+      rowSaveCommand() {
+        return {
+          command: 'handleSave',
+        };
+      },
+    },
+    methods: {
+      handleEdit(index, row, callback) {
+        console.log('handleEdit,', index, row);
+        row.operateType = 'edit';
+        callback();
+      },
+      handleSave(index, row, callback) {
+        console.log('handleSave,', index, row);
+        callback();
+      },
+      handleLinkClick(index, row) {
+        this.$message.success(`点击了链接: ${row.code}`);
+        console.log('handleLinkClick', index, row);
+      },
+    },
+  };
+</script>
+```
+
+:::
+
 ## 手动触发-基础
 
 展示手动触发的基本效果。

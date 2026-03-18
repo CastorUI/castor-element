@@ -111,6 +111,35 @@
     </template>
   </el-table-column>
   <el-table-column
+    v-else-if="type === 'link'"
+    :label="label"
+    :prop="dataField"
+    v-bind="{
+      minWidth: 1,
+      align: 'center',
+      showOverflowTooltip: true,
+      ...elementProps,
+      type: '',
+    }"
+  >
+    <template slot-scope="scope">
+      <el-link
+        class="command-link"
+        v-bind="elementProps"
+        @click.stop="
+          handleEmitEvent(
+            'link',
+            extendProps.linkCommand,
+            scope.$index,
+            scope.row
+          )
+        "
+      >
+        {{ scope.row[dataField] }}
+      </el-link>
+    </template>
+  </el-table-column>
+  <el-table-column
     v-else
     :label="label"
     :prop="dataField"

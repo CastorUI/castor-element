@@ -93,6 +93,7 @@
           equipment: [
             {
               label: '双压记录仪',
+              displayLabel: '双压记录仪（展示用label）',
               disabled: false,
             },
             {
